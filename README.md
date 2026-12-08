@@ -1,5 +1,9 @@
 # EXPERIMENT-05-SOIL-MOISTURE-SENSOR-INTERFACE-TO-IOT-DEVELOPMENT-BOARD
 
+## Reg no: 212224110037
+## Name: MANIKANDAN T
+## Department: B.E.(CSE(IOT))
+## Date: 07-12-2026
 ## Aim: 
 
 To Interface a Analog Input  (soil moisture sensor) to ARM IOT development board and write a  program to obtain  the data on the com port 
@@ -107,13 +111,57 @@ GND is the ground pin.
 
 
 ## STM 32 CUBE PROGRAM :
+```
 
+#include "main.h"
+#include "stdio.h"
+
+int __io_putchar(int ch)
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  return ch;
+}
+uint16_t readvalue;
+
+ADC_HandleTypeDef hadc;
+
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_ADC_Init(void);
+static void MX_USART2_UART_Init(void);
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_ADC_Init();
+    MX_USART2_UART_Init();
+    while (1)
+  {
+   
+	  HAL_ADC_Start(&hadc);
+	  HAL_ADC_PollForConversion(&hadc, HAL_MAX_DELAY);
+	 readvalue = HAL_ADC_GetValue(&hadc);
+	   printf("Read Analog value : %ld\n", readvalue);
+	 HAL_Delay(1000);
+  }
+  
+}
+```
 
 
 ## Output screen shots on serial monitor   :
  
+ <img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/38bfa29b-767c-4153-af3b-a3023d6eff7a" />
+
+<img width="1600" height="942" alt="image" src="https://github.com/user-attachments/assets/7cd7e0be-2500-4b5a-9a8b-add2e5cb7b14" />
+
  
- 
- 
+ <img width="1360" height="351" alt="Screenshot 2026-12-04 081303" src="https://github.com/user-attachments/assets/e9332133-8004-46f2-a4f6-d667ac10cf1a" />
+
+
 ## Result :
 Interfacing a Analog Input (soil moisture sensor) with ARM microcontroller based IOT development is executed and the results visualized on serial monitor 
